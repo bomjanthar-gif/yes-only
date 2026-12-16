@@ -1,0 +1,1719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FDECE4">
+<meta name="description" content="A little love gift, made just for you.">
+<title>For You ❤️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+:root {
+  --bg-top: #FDF1EA;
+  --bg-bottom: #F6D9B8;
+  --ink: #8B1A2B;
+  --pink: #E8618C;
+  --peach: #E3917A;
+  --cream: #FFF8F0;
+  --green: #4E7A52;
+  --gold: #D9A441;
+  --text-soft: #7A5A5A;
+  --shadow: 0 15px 45px rgba(119, 58, 55, .13);
+  --script: "Dancing Script", cursive;
+  --hand: "Caveat", cursive;
+  --serif: "Cormorant Garamond", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 35px;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-soft);
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  font-family: var(--hand);
+}
+
+/* Subtle paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 5px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease-out, transform .8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.script {
+  font-family: var(--script);
+  color: var(--ink);
+}
+
+.handwritten {
+  font-family: var(--hand);
+}
+
+.serif {
+  font-family: var(--serif);
+}
+
+button, .polaroid {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================
+   2. SECTION ONE: GIFT BOX INTRO
+========================================= */
+#intro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(145deg, #FDECE4, #FBE3D8);
+  z-index: 10;
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 25px;
+}
+
+.gift-button {
+  border: none;
+  background: transparent;
+  width: 190px;
+  height: 190px;
+  position: relative;
+  animation: giftFloat 3s ease-in-out infinite;
+}
+
+.gift-button svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 10px rgba(201, 83, 117, .17));
+}
+
+.gift-glow {
+  position: absolute;
+  width: 125px;
+  height: 18px;
+  background: rgba(232, 97, 140, .23);
+  border-radius: 50%;
+  filter: blur(12px);
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.intro-title {
+  font: 600 36px var(--script);
+  color: var(--ink);
+}
+
+.intro-hint {
+  font: italic 18px var(--serif);
+  color: #B58C88;
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+#intro.opening .gift-button {
+  animation: giftShake .5s ease;
+}
+
+@keyframes giftShake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-9deg); }
+  40% { transform: rotate(9deg); }
+  60% { transform: rotate(-7deg); }
+  80% { transform: rotate(5deg); }
+}
+
+#intro.opening .gift-button svg {
+  animation: giftDisappear .8s ease .5s forwards;
+}
+
+@keyframes giftDisappear {
+  to { opacity: 0; transform: scale(.4) translateY(40px); }
+}
+
+
+/* =========================================
+   3. SECTION TWO: LOVE PAGE
+========================================= */
+#love-page {
+  min-height: 150vh;
+  padding: 0 20px 90px;
+  background: linear-gradient(180deg, #FFF8F0 0%, #FBE6D9 55%, #F6D9B8 100%);
+}
+
+
+.love-hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 70px 10px 25px;
+}
+
+.hero-kicker {
+  font: italic 17px var(--serif);
+  letter-spacing: 3px;
+  color: #BA8881;
+  margin-bottom: 12px;
+}
+
+.main-title {
+  font: 700 clamp(44px, 8vw, 72px) var(--script);
+  color: var(--ink);
+  line-height: 1.15;
+  animation: titleAppear 1.3s ease both;
+}
+
+@keyframes titleAppear {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sub-title {
+  font: 500 clamp(23px, 4vw, 29px) var(--hand);
+  color: #B77B7D;
+  margin-top: 12px;
+  animation: titleAppear 1.5s ease both;
+}
+
+.couple-art {
+  width: min(90%, 430px);
+  margin: 30px auto 8px;
+  animation: coupleAppear 1.8s ease both;
+  filter: drop-shadow(0 12px 15px rgba(143, 85, 74, .08));
+}
+
+.couple-art svg {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes coupleAppear {
+  from { opacity: 0; transform: translateY(25px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.decorative-hearts {
+  display: flex;
+  gap: 18px;
+  color: var(--pink);
+  font-size: 19px;
+  margin-top: 10px;
+}
+
+.decorative-hearts span:nth-child(2) {
+  color: var(--gold);
+  transform: translateY(-7px);
+}
+
+.poem-card {
+  width: min(100%, 650px);
+  margin: 15px auto 65px;
+  padding: 38px 22px;
+  position: relative;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 24px;
+  background: rgba(255,255,255,.42);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
+}
+
+.poem-card::before,
+.poem-card::after {
+  content: "♡";
+  position: absolute;
+  font-size: 26px;
+  color: var(--pink);
+  opacity: .65;
+}
+
+.poem-card::before { top: 12px; left: 17px; }
+.poem-card::after { bottom: 12px; right: 17px; }
+
+.poem {
+  font: 500 clamp(25px, 5vw, 34px) var(--hand);
+  color: #815B57;
+  line-height: 1.7;
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  padding: 0 4px;
+}
+
+.highlight::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 12px;
+  border-radius: 4px;
+  z-index: -1;
+  opacity: .7;
+  transition: width 1s ease;
+}
+
+.poem-card.visible .highlight::before {
+  width: 100%;
+}
+
+.highlight.pink::before { background: #F4A5B9; }
+.highlight.green::before { background: #A8C7A0; }
+.highlight.yellow::before { background: #EFD18C; }
+
+.floating-heart {
+  position: absolute;
+  bottom: -30px;
+  color: var(--pink);
+  opacity: .2;
+  pointer-events: none;
+  animation: floatHeart var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .2; }
+  100% { transform: translateY(-115vh) rotate(45deg); opacity: 0; }
+}
+
+/* =========================================
+   4. SECTION THREE: LOCKED MEMORIES
+========================================= */
+#lock-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(160deg, #F9DFD0, #F5D2B7);
+  text-align: center;
+  padding: 30px;
+}
+
+.lock-trigger {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+  animation: lockPulse 2.8s ease-in-out infinite;
+}
+
+.lock-art {
+  width: 92px;
+  height: 105px;
+  filter: drop-shadow(0 0 17px rgba(232,97,140,.25));
+}
+
+.lock-caption {
+  font: italic 18px var(--serif);
+  color: #A87972;
+}
+
+@keyframes lockPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* Passkey overlay */
+#passkey-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(94, 49, 50, .35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .4s ease;
+}
+
+#passkey-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.passkey-box {
+  width: min(100%, 370px);
+  border-radius: 28px;
+  padding: 32px 22px;
+  background: linear-gradient(145deg, #FFF9F2, #FDE7DE);
+  box-shadow: 0 25px 80px rgba(77, 34, 43, .22);
+  text-align: center;
+  position: relative;
+  transform: translateY(25px) scale(.96);
+  transition: .4s ease;
+}
+
+#passkey-overlay.active .passkey-box {
+  transform: translateY(0) scale(1);
+}
+
+.close-lock {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  background: #F6DCD6;
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.passkey-lock-ring {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 13px;
+  background: rgba(232,97,140,.1);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  border: 1px solid rgba(232,97,140,.2);
+}
+
+.passkey-title {
+  font: 700 34px var(--script);
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.passkey-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 20px auto 27px;
+  position: relative;
+}
+
+.passkey-dots::before {
+  content: "";
+  height: 2px;
+  width: 120px;
+  background: #EBCBC2;
+  position: absolute;
+  z-index: 0;
+}
+
+.passkey-dot {
+  width: 17px;
+  height: 17px;
+  background: #F4D8D0;
+  border: 2px solid #D9ADA6;
+  border-radius: 50%;
+  z-index: 1;
+  transition: .2s;
+}
+
+.passkey-dot.filled {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: scale(1.15);
+}
+
+.passkey-dot.success {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.passkey-dot.error {
+  background: #E53935;
+  border-color: #E53935;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  justify-content: center;
+  gap: 12px;
+}
+
+.key {
+  height: 64px;
+  width: 64px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: rgba(255,255,255,.6);
+  box-shadow: 0 5px 12px rgba(130,78,68,.09);
+  color: #456B4C;
+  font: italic 600 26px var(--serif);
+  transition: background .2s, transform .2s;
+}
+
+.key:hover { background: #F9DCE4; }
+.key:active { transform: scale(.92); }
+
+.key.clear {
+  font: 500 16px var(--hand);
+  color: var(--ink);
+}
+
+.key.empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dots-error {
+  animation: dotsShake .4s ease;
+}
+
+@keyframes dotsShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+/* Loading */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(160deg, #FFF5EE, #F5D8C5);
+}
+
+#loading-screen.active {
+  display: flex;
+}
+
+.loading-heart {
+  font-size: 54px;
+  color: var(--pink);
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   5. SECTION FOUR: PHOTO GALLERY
+========================================= */
+#gallery-page {
+  padding: 100px 20px 80px;
+  background: linear-gradient(180deg, #FDF0E8, #F5D9BE);
+}
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.gallery-heading h2 {
+  font: 700 clamp(38px, 7vw, 55px) var(--script);
+  color: var(--ink);
+}
+
+.gallery-heading p {
+  font: italic 18px var(--serif);
+  color: #A77A74;
+  margin-top: 7px;
+}
+
+.back-button {
+  position: fixed;
+  top: 17px;
+  right: 16px;
+  z-index: 150;
+  border: 1px solid rgba(255,255,255,.8);
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(12px);
+  padding: 10px 18px;
+  border-radius: 50px;
+  color: var(--ink);
+  box-shadow: 0 5px 20px rgba(92,49,49,.08);
+  font: 500 17px var(--hand);
+}
+
+.photo-grid {
+  width: min(100%, 1000px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 23px 15px;
+}
+
+.polaroid {
+  padding: 9px 9px 25px;
+  background: #FFFEFB;
+  box-shadow: 0 8px 20px rgba(85,55,44,.15);
+  transform: rotate(var(--rotation)) translateY(-25px);
+  opacity: 0;
+  border-radius: 3px;
+  transition: transform .35s ease, box-shadow .35s ease;
+  cursor: pointer;
+  min-width: 0;
+  position: relative;
+}
+
+.polaroid.entered {
+  animation: polaroidDrop .7s cubic-bezier(.2,.8,.2,1) var(--delay) forwards;
+}
+
+@keyframes polaroidDrop {
+  to {
+    opacity: 1;
+    transform: rotate(var(--rotation)) translateY(0);
+  }
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(0deg) scale(1.04) translateY(-5px);
+  box-shadow: 0 17px 30px rgba(85,55,44,.22);
+  z-index: 5;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #F4DED4;
+}
+
+.polaroid.landscape img {
+  aspect-ratio: 5 / 4;
+}
+
+.polaroid figcaption {
+  text-align: center;
+  color: #896D65;
+  font: italic 17px var(--serif);
+  margin-top: 12px;
+}
+
+.polaroid:nth-child(3n) {
+  margin-top: 22px;
+}
+
+.polaroid:nth-child(4n) img {
+  aspect-ratio: 1 / 1;
+}
+
+/* =========================================
+   6. SECTION FIVE: LOVE LETTER
+========================================= */
+#letter-section {
+  padding: 50px 18px 80px;
+  background: linear-gradient(180deg, #F5D9BE, #FCE8DE);
+}
+
+.letter-heading {
+  text-align: center;
+  font: 700 clamp(37px, 7vw, 52px) var(--script);
+  color: var(--ink);
+  margin-bottom: 25px;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(100%, 560px);
+  margin: auto;
+  padding: 38px 27px 42px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #FFF1EC, #F9DDD3);
+  box-shadow: 0 18px 45px rgba(120,69,61,.16);
+  border: 1px solid rgba(255,255,255,.6);
+}
+
+.letter-paper::before {
+  content: "♡";
+  position: absolute;
+  top: 13px;
+  right: 18px;
+  color: #E7A0A8;
+  font-size: 25px;
+}
+
+.letter-text {
+  white-space: pre-wrap;
+  min-height: 100px;
+  font: 500 22px/1.9 var(--hand);
+  color: #6E5753;
+  overflow-wrap: anywhere;
+}
+
+.ghost-text {
+  color: rgba(110,87,83,.2);
+}
+
+.letter-ending {
+  text-align: center;
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: .8s ease;
+}
+
+.letter-ending.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ending-heart {
+  color: var(--pink);
+  font-size: 34px;
+  display: inline-block;
+  animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.2); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.15); }
+}
+
+.final-line {
+  font: 700 clamp(40px, 8vw, 58px) var(--script);
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.signature {
+  font: italic 19px var(--serif);
+  color: #9C716C;
+  margin-top: 12px;
+}
+
+.final-gallery {
+  margin-top: 85px;
+}
+
+/* =========================================
+   7. LIGHTBOX
+========================================= */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(47,29,32,.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lightbox.active { display: flex; }
+
+#lightbox img {
+  max-width: min(90vw, 700px);
+  max-height: 82vh;
+  object-fit: contain;
+  border: 10px solid #FFFEFB;
+  border-bottom-width: 30px;
+  border-radius: 3px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 23px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #FFF5EE;
+  color: var(--ink);
+  font-size: 27px;
+}
+
+/* =========================================
+   8. MUSIC CONTROL
+========================================= */
+.music-control {
+  position: fixed;
+  left: 17px;
+  bottom: 20px;
+  z-index: 160;
+  display: none;
+  width: 47px;
+  height: 47px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: rgba(255,255,255,.72);
+  color: var(--pink);
+  font-size: 23px;
+  box-shadow: 0 5px 18px rgba(90,45,45,.13);
+  backdrop-filter: blur(10px);
+}
+
+.music-control.active { display: grid; place-items: center; }
+
+/* =========================================
+   9. RESPONSIVE
+========================================= */
+@media (min-width: 700px) {
+  .photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 30px;
+  }
+
+  .polaroid:nth-child(3n) {
+    margin-top: 35px;
+  }
+
+  .polaroid:nth-child(4n) {
+    margin-top: -15px;
+  }
+
+  .letter-paper {
+    padding: 48px 50px;
+  }
+
+  .gift-button {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 380px) {
+  .keypad { gap: 9px; }
+  .key { width: 58px; height: 58px; }
+  .letter-paper { padding: 30px 20px; }
+  .letter-text { font-size: 20px; }
+  .poem-card { padding: 32px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     SECTION 1: GIFT BOX
+========================================= -->
+<section id="intro" class="screen" aria-label="Your special gift">
+  <div class="intro-content">
+    <button class="gift-button" id="open-gift" aria-label="Open your love gift">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Pink illustrated gift box">
+        <defs>
+          <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#F9A2B7"/>
+            <stop offset="1" stop-color="#E86D94"/>
+          </linearGradient>
+          <linearGradient id="ribbonGrad" x1="0" x2="1">
+            <stop stop-color="#D84B79"/>
+            <stop offset="1" stop-color="#F7B3C3"/>
+          </linearGradient>
+        </defs>
+        <!-- Bow -->
+        <path d="M100 53 C45 2 25 48 82 72 C40 75 54 105 100 78"
+              fill="#F7A1B8" stroke="#B94C70" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 53 C155 2 175 48 118 72 C160 75 146 105 100 78"
+              fill="#F7A1B8" stroke="#B94C70" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 59 C80 39 93 31 100 53 C107 31 120 39 100 59"
+              fill="#D84B79"/>
+        <!-- Box lid -->
+        <path d="M33 76 L167 76 L157 98 L43 98 Z"
+              fill="#F7B3C3" stroke="#B94C70" stroke-width="3"/>
+        <!-- Box body -->
+        <path d="M43 99 L157 99 L151 172 Q100 184 49 172 Z"
+              fill="url(#boxGrad)" stroke="#B94C70" stroke-width="3"/>
+        <!-- Ribbon -->
+        <path d="M89 99 L111 99 L113 176 L87 176 Z"
+              fill="url(#ribbonGrad)" stroke="#B94C70" stroke-width="1.5"/>
+        <!-- Sketch lines -->
+        <path d="M52 111 Q56 145 56 165 M145 111 Q140 144 145 163"
+              fill="none" stroke="#FFE0E5" stroke-width="2" stroke-linecap="round"/>
+        <path d="M62 86 Q100 92 138 86"
+              fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".7"/>
+        <path d="M96 124 L103 124 M96 133 L103 133"
+              stroke="#FFE6E9" stroke-width="2"/>
+        <path d="M24 110 l-7 -5 M175 115 l8 -5 M32 49 l-7 -8"
+              stroke="#E98CA5" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="gift-glow"></span>
+    </button>
+
+    <h1 class="intro-title" id="intro-line"></h1>
+    <p class="intro-hint" id="intro-hint"></p>
+    <p class="intro-hint">A little song is waiting for you ♡</p>
+  </div>
+</section>
+
+
+
+<!-- Floating hearts -->
+<div id="floating-hearts" aria-hidden="true"></div>
+
+<!-- =========================================
+     SECTION 2: LOVE PAGE
+========================================= -->
+<section id="love-page" class="hidden">
+<div class="love-hero">
+    <p class="hero-kicker">Can I be your Boyfriend Plz 🥹💕</p>
+    <h1 class="main-title" id="main-title"></h1>
+    <p class="sub-title" id="sub-title"></p>
+
+    <div class="couple-art" aria-label="Illustration of a couple sitting close together">
+      <!-- Hand-drawn couple illustration -->
+      <svg viewBox="0 0 430 320" fill="none">
+        <!-- Decorative branches -->
+        <g stroke="#71916B" stroke-width="3" stroke-linecap="round">
+          <path d="M30 265 Q60 180 90 120 Q108 95 120 67"/>
+          <path d="M65 198 Q24 166 18 144 Q48 151 65 198Z" fill="#A9C7A1"/>
+          <path d="M83 158 Q120 142 130 117 Q99 124 83 158Z" fill="#B6CCA7"/>
+          <path d="M400 265 Q370 180 340 120 Q322 95 310 67"/>
+          <path d="M365 198 Q406 166 412 144 Q382 151 365 198Z" fill="#A9C7A1"/>
+          <path d="M347 158 Q310 142 300 117 Q331 124 347 158Z" fill="#B6CCA7"/>
+        </g>
+
+        <!-- Floating heart -->
+        <path d="M215 40 C195 15 168 43 215 79 C262 43 235 15 215 40Z"
+              fill="#E98CA7" stroke="#B55B73" stroke-width="2"/>
+        <path d="M210 48 Q214 54 219 55" stroke="#FFE9E7" stroke-width="2"/>
+
+        <!-- Girl hair -->
+        <path d="M153 117 Q145 62 192 62 Q237 66 235 129 L223 187 L153 179Z"
+              fill="#795044" stroke="#68463F" stroke-width="3"/>
+        <!-- Girl face -->
+        <path d="M169 90 Q188 62 220 86 Q231 105 217 142 Q200 162 177 136Z"
+              fill="#F3C6A8" stroke="#A97664" stroke-width="2"/>
+        <!-- Girl hair fringe -->
+        <path d="M163 99 Q158 54 198 66 Q224 63 229 96 Q207 78 191 89 Q178 97 163 99Z"
+              fill="#795044"/>
+        <path d="M184 115 Q188 119 192 115 M207 115 Q211 119 215 115"
+              stroke="#70473F" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M197 127 Q202 132 207 127" stroke="#D37B79" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Girl body -->
+        <path d="M150 170 Q125 193 127 276 L235 276 Q238 205 219 165 Q185 186 150 170Z"
+              fill="#E9919D" stroke="#BB6D79" stroke-width="3"/>
+        <path d="M169 174 Q190 197 211 174" stroke="#FFE0DF" stroke-width="3"/>
+
+        <!-- Boy hair -->
+        <path d="M214 105 Q225 62 266 75 Q294 83 285 128 L267 161 L218 146Z"
+              fill="#64443A" stroke="#51372F" stroke-width="3"/>
+        <!-- Boy face -->
+        <path d="M221 94 Q248 73 273 95 Q286 121 264 148 Q239 162 222 137Z"
+              fill="#DFAF8D" stroke="#9B725B" stroke-width="2"/>
+        <path d="M215 104 Q215 72 249 72 Q279 70 287 103 Q259 89 240 100 Q224 108 215 104Z"
+              fill="#64443A"/>
+        <!-- Boy eyes and smile -->
+        <path d="M236 119 Q240 123 244 119 M260 119 Q264 123 268 119"
+              stroke="#62473D" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M246 137 Q252 143 259 137" stroke="#B66F68" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Boy body -->
+        <path d="M226 164 Q266 154 287 178 Q306 215 302 277 L214 277 Q207 215 226 164Z"
+              fill="#D7C5A5" stroke="#A38E70" stroke-width="3"/>
+        <path d="M234 175 Q259 197 281 174" stroke="#F6E7CE" stroke-width="3"/>
+
+        <!-- Arms holding hands -->
+        <path d="M173 201 Q206 222 225 235 Q243 245 253 228"
+              stroke="#E5B597" stroke-width="17" stroke-linecap="round"/>
+        <path d="M275 203 Q260 216 249 231"
+              stroke="#D9A789" stroke-width="16" stroke-linecap="round"/>
+        <path d="M221 233 Q239 216 254 230 Q260 241 247 249 Q230 255 221 233Z"
+              fill="#E9B89C" stroke="#AE7B67" stroke-width="2"/>
+
+        <!-- Small hearts and ground -->
+        <path d="M198 294 Q215 281 232 294" stroke="#D99BA1" stroke-width="2" stroke-linecap="round"/>
+        <path d="M205 24 l-5 -8 M226 19 l4 -8 M185 39 l-9 -3"
+              stroke="#E6A0AB" stroke-width="2" stroke-linecap="round"/>
+        <path d="M117 283 Q215 303 315 283" stroke="#D4AC90" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="decorative-hearts" aria-hidden="true">
+      <span>♡</span><span>♥</span><span>♡</span>
+    </div>
+  </div>
+
+  <div class="poem-card reveal" id="poem-card">
+    <p class="poem" id="poem-one"></p>
+    <p class="poem" id="poem-two"></p>
+  </div>
+</section>
+
+<!-- =========================================
+     SECTION 3: LOCKED MEMORIES
+========================================= -->
+<section id="lock-section" class="screen">
+  <button class="lock-trigger" id="open-lock" aria-label="Open locked memories">
+    <svg class="lock-art" viewBox="0 0 100 115" aria-hidden="true">
+      <path d="M25 46 V31 Q25 7 50 7 Q75 7 75 31 V46"
+            stroke="#A95E52" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M50 7 Q29 7 29 32" stroke="#F5B08B" stroke-width="4" fill="none"/>
+      <rect x="10" y="43" width="80" height="65" rx="14"
+            fill="#EFA47E" stroke="#BA715E" stroke-width="4"/>
+      <path d="M50 54 C34 37 23 57 50 78 C77 57 66 37 50 54Z"
+            fill="#F9D0AE" stroke="#BD755E" stroke-width="2"/>
+      <circle cx="50" cy="83" r="5" fill="#A85C4B"/>
+      <path d="M50 87 V96" stroke="#A85C4B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M5 35 l-4 -5 M94 29 l5 -5 M8 90 l-5 4 M91 90 l5 4"
+            stroke="#D38C72" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span class="lock-caption">tap to open</span>
+  </button>
+</section>
+
+<!-- PASSKEY OVERLAY -->
+<div id="passkey-overlay" role="dialog" aria-modal="true" aria-labelledby="passkey-title">
+  <div class="passkey-box">
+    <button class="close-lock" id="close-lock" aria-label="Close passkey">×</button>
+    <div class="passkey-lock-ring" id="passkey-icon">🔒</div>
+    <h2 class="passkey-title" id="passkey-title">Enter Passkey</h2>
+
+    <div class="passkey-dots" id="passkey-dots" aria-label="Four passkey digits">
+      <span class="passkey-dot"></span>
+      <span class="passkey-dot"></span>
+      <span class="passkey-dot"></span>
+      <span class="passkey-dot"></span>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button class="key" data-digit="1" aria-label="1">1</button>
+      <button class="key" data-digit="2" aria-label="2">2</button>
+      <button class="key" data-digit="3" aria-label="3">3</button>
+      <button class="key" data-digit="4" aria-label="4">4</button>
+      <button class="key" data-digit="5" aria-label="5">5</button>
+      <button class="key" data-digit="6" aria-label="6">6</button>
+      <button class="key" data-digit="7" aria-label="7">7</button>
+      <button class="key" data-digit="8" aria-label="8">8</button>
+      <button class="key" data-digit="9" aria-label="9">9</button>
+      <button class="key empty" tabindex="-1" aria-hidden="true"></button>
+      <button class="key" data-digit="0" aria-label="0">0</button>
+      <button class="key clear" data-action="clear" aria-label="Clear digits">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading-screen" aria-live="polite">
+  <div class="loading-heart" aria-hidden="true">♥</div>
+  <p class="loading-text">LOADING</p>
+</div>
+
+<!-- MUSIC -->
+<audio id="background-music" loop preload="none"></audio>
+<button class="music-control" id="music-control" aria-label="Play or pause music" title="Play / pause music">♫</button>
+
+<!-- GALLERY -->
+<section id="gallery-page" class="hidden">
+  <button class="back-button" id="back-button">← Back</button>
+
+  <header class="gallery-heading reveal visible">
+    <h2>Our Little Memories</h2>
+    <p>Every moment with you is a treasure ♡</p>
+  </header>
+
+  <div class="photo-grid" id="main-gallery"></div>
+</section>
+
+<!-- LETTER -->
+<section id="letter-section" class="hidden">
+  <h2 class="letter-heading reveal">A Letter For You 💌</h2>
+
+  <div class="letter-paper reveal" id="letter-paper">
+    <p class="letter-text" id="letter-text" aria-live="polite"></p>
+
+    <div class="letter-ending" id="letter-ending">
+      <span class="ending-heart">♡</span>
+      <h2 class="final-line" id="final-line"></h2>
+      <p class="signature" id="signature"></p>
+    </div>
+  </div>
+
+  <div class="final-gallery">
+    <div class="gallery-heading reveal">
+      <h2>Forever in My Heart</h2>
+      <p>More little moments, more beautiful memories ♡</p>
+    </div>
+    <div class="photo-grid" id="final-gallery"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">×</button>
+  <img id="lightbox-image" src="" alt="Our special memory">
+</div>
+
+<script>
+/* ==========================================================
+   EDITABLE CONFIGURATION
+   Change your text, photos, music and passkey here.
+========================================================== */
+const CONFIG = {
+  // Change this to her nickname
+  nickname: "my baby",
+
+  // Intro screen
+  introLine: "For you, my baby.",
+  tapHint: "(tap to open)",
+
+  // Love page
+  mainTitle: "From me to you.",
+  subTitle: "This is how much I love you.",
+
+  // Poem
+  poemLine1: ["In your ", "smile", ", I found my ", "peace", "."],
+  poemLine2: ["In your ", "love", ", I found my ", "home", "."],
+
+  // CHANGE YOUR PASSKEY HERE
+  passkey: "1234",
+
+  // Replace these with your own photographs.
+  // Recommended: photos/1.jpg through photos/9.jpg
+  photos: [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpeg",
+    "5.jpeg",
+    "6.jpeg",
+    
+  ],
+
+  // Your personal love letter
+  letter: `To My Dearest,
+Dear Sam,
+Sabai bhanda pahila, **Happy New Year! ❤️** I hope yo naya barsa timro lagi dherai happiness, success, ramaila moments ra beautiful memories le bharipurna hos.
+Honestly, ma tme lai school days dekhi nai man parauthye. Sayad timilai thaha thiyena hola, tara tyo bela dekhi nai tme mero lagi special thiyau.
+Timro open-minded nature, timro sochne tarika, timro smile ra timro personality malai ekdam man parcha. I love the way you are, and I never want you to change just to make someone else happy.
+Yo naya barsa ma mero euta sano wish cha: ma timro happiness ko part banna sakum. Timro dreams ma support garna, timro difficult days ma timro side ma basna, timro success ma khusi huna, ra harek situation ma timro saath dina paum.
+Ma perfect manche haina, tara timilai maya garna, respect garna, bujhna ra support garna sadhai effort garnechu. I don't want something temporary. I want to make beautiful memories with you and stay beside you through every chapter of life, until my last breath.
+**And before this year begins, I want to ask you something...**
+K timi mero yo naya barsa lai ajhai special banaudai, mero life ko special person bannu chahanchau?
+**Can i be you Boyfriend? Will you let me love you and build a beautiful future together? ❤️**
+Once again, Happy New Year, beautiful. I hope yo barsa timro lagi sabai bhanda ramro hos. And hopefully, yo barsa hamro lagi pani euta beautiful beginning hos.
+I love you, and I hope I get the chance to show you just how much, every single day.
+
+Forever and always yours,
+Your Bishwas`,
+
+  finalLine: "I will always love you",
+  signature: "From, your forever",
+
+  // Put your MP3 song inside a folder named "music" and name it "song.mp3".
+  // You can change this path if your file has a different name.
+  musicUrl: "music.mp3"
+};
+
+/* ==========================================================
+   GLOBAL STATE
+========================================================== */
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const $ = (id) => document.getElementById(id);
+
+let currentCode = "";
+let unlocked = false;
+let musicStarted = false;
+let letterStarted = false;
+let letterFinished = false;
+let typewriterTimer = null;
+
+/* ==========================================================
+   INITIALIZE TEXT AND MUSIC
+========================================================== */
+$("intro-line").textContent = CONFIG.introLine;
+$("intro-hint").textContent = CONFIG.tapHint;
+$("main-title").textContent = CONFIG.mainTitle;
+$("sub-title").textContent = CONFIG.subTitle;
+$("final-line").textContent = CONFIG.finalLine;
+$("signature").textContent = CONFIG.signature;
+
+$("background-music").src = CONFIG.musicUrl;
+
+// Render poem with animated highlighted words
+function renderPoem(target, parts, colors) {
+  target.innerHTML = "";
+
+  parts.forEach((part, index) => {
+    if (index % 2 === 1) {
+      const span = document.createElement("span");
+      span.className = "highlight " + colors[index];
+      span.textContent = part;
+      target.appendChild(span);
+    } else {
+      target.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+renderPoem($("poem-one"), CONFIG.poemLine1, {
+  1: "pink",
+  3: "green"
+});
+
+renderPoem($("poem-two"), CONFIG.poemLine2, {
+  1: "pink",
+  3: "yellow"
+});
+
+
+/* ==========================================================
+   MUSIC
+========================================================== */
+async function startMusic() {
+  const audio = $("background-music");
+  const control = $("music-control");
+
+  control.classList.add("active");
+  audio.volume = 0.35;
+
+  try {
+    await audio.play();
+    musicStarted = true;
+    musicMuted = false;
+    audio.muted = false;
+    updateMusicButton();
+  } catch (error) {
+    // Browsers may block playback or the MP3 file may be missing.
+    // The visible music button lets the visitor retry after the page opens.
+    musicStarted = false;
+    control.textContent = "▶";
+    control.setAttribute("aria-label", "Try playing music");
+    console.warn("Music could not start. Check that music/song.mp3 exists.", error);
+  }
+}
+
+function updateMusicButton() {
+  const audio = $("background-music");
+  $("music-control").textContent = audio.paused ? "▶" : "♫";
+  $("music-control").setAttribute(
+    "aria-label",
+    audio.paused ? "Play music" : "Pause music"
+  );
+}
+
+$("music-control").addEventListener("click", async () => {
+  const audio = $("background-music");
+
+  if (audio.paused) {
+    try {
+      audio.muted = false;
+      await audio.play();
+      musicStarted = true;
+      updateMusicButton();
+    } catch (error) {
+      console.warn("Could not play the song. Check music/song.mp3.", error);
+    }
+  } else {
+    audio.pause();
+    updateMusicButton();
+  }
+});
+
+$("background-music").addEventListener("ended", updateMusicButton);
+$("background-music").addEventListener("pause", updateMusicButton);
+$("background-music").addEventListener("play", updateMusicButton);
+
+/* ==========================================================
+   GIFT OPENING
+========================================================== */
+let giftOpened = false;
+
+$("open-gift").addEventListener("click", async () => {
+  if (giftOpened) return;
+  giftOpened = true;
+
+  // User gesture allows browser audio playback
+  startMusic();
+
+  if (!reducedMotion) {
+    $("intro").classList.add("opening");
+    await new Promise(resolve => setTimeout(resolve, 650));
+  }
+
+  $("intro").style.opacity = "0";
+
+  await new Promise(resolve => setTimeout(resolve, 500));
+
+  $("intro").classList.add("hidden");
+  $("love-page").classList.remove("hidden");
+
+
+  document.body.style.overflow = "";
+  createFloatingHearts();
+  observeReveals();
+});
+
+/* ==========================================================
+   FLOATING BACKGROUND HEARTS
+========================================================== */
+function createFloatingHearts() {
+  if (reducedMotion) return;
+
+  const container = $("floating-hearts");
+
+  for (let i = 0; i < 9; i++) {
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = i % 2 ? "♡" : "♥";
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (12 + Math.random() * 17) + "px";
+    heart.style.setProperty("--duration", (8 + Math.random() * 8) + "s");
+    heart.style.setProperty("--delay", (Math.random() * 8) + "s");
+
+    container.appendChild(heart);
+  }
+}
+
+/* ==========================================================
+   SCROLL REVEAL
+========================================================== */
+let revealObserver;
+
+function observeReveals() {
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(el => {
+      el.classList.add("visible");
+    });
+    startLetter();
+    return;
+  }
+
+  if (revealObserver) revealObserver.disconnect();
+
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+
+        if (entry.target.id === "letter-paper") {
+          startLetter();
+        }
+      }
+    });
+  }, { threshold: .18 });
+
+  document.querySelectorAll(".reveal").forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  revealObserver.observe($("letter-paper"));
+}
+
+/* ==========================================================
+   PASSKEY SYSTEM
+========================================================== */
+const overlay = $("passkey-overlay");
+const dots = [...document.querySelectorAll(".passkey-dot")];
+
+function renderDots() {
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("filled", index < currentCode.length);
+    dot.classList.remove("error", "success");
+  });
+}
+
+function openPasskey() {
+  if (unlocked) {
+    $("gallery-page").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  currentCode = "";
+  renderDots();
+  $("passkey-title").textContent = "Enter Passkey";
+  $("passkey-icon").textContent = "🔒";
+  overlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+  $("close-lock").focus();
+}
+
+function closePasskey() {
+  if (unlocked) return;
+
+  overlay.classList.remove("active");
+  document.body.style.overflow = "";
+  currentCode = "";
+  renderDots();
+  $("open-lock").focus();
+}
+
+$("open-lock").addEventListener("click", openPasskey);
+$("close-lock").addEventListener("click", closePasskey);
+
+function addDigit(digit) {
+  if (!overlay.classList.contains("active") || unlocked) return;
+  if (currentCode.length >= 4) return;
+
+  currentCode += digit;
+  renderDots();
+
+  if (currentCode.length === 4) {
+    setTimeout(checkPasskey, 180);
+  }
+}
+
+function clearDigits() {
+  currentCode = "";
+  renderDots();
+}
+
+function wrongPasskey() {
+  dots.forEach(dot => dot.classList.add("error"));
+  $("passkey-dots").classList.remove("dots-error");
+
+  // Restart the shake animation
+  void $("passkey-dots").offsetWidth;
+  $("passkey-dots").classList.add("dots-error");
+
+  if ("vibrate" in navigator) {
+    navigator.vibrate(100);
+  }
+
+  setTimeout(() => {
+    currentCode = "";
+    renderDots();
+    $("passkey-dots").classList.remove("dots-error");
+  }, 650);
+}
+
+function checkPasskey() {
+  if (currentCode === CONFIG.passkey) {
+    unlocked = true;
+
+    dots.forEach(dot => {
+      dot.classList.add("success");
+      dot.classList.remove("filled");
+    });
+
+    $("passkey-title").textContent = "Unlocked ♡";
+    $("passkey-title").style.color = "var(--green)";
+    $("passkey-icon").textContent = "🔓";
+
+    setTimeout(() => {
+      overlay.classList.remove("active");
+      $("loading-screen").classList.add("active");
+
+      setTimeout(() => {
+        $("loading-screen").classList.remove("active");
+        document.body.style.overflow = "";
+
+        showGallery();
+      }, reducedMotion ? 100 : 2100);
+    }, reducedMotion ? 100 : 900);
+
+  } else {
+    wrongPasskey();
+  }
+}
+
+// Keypad buttons
+$("keypad").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  if (button.dataset.digit !== undefined) {
+    addDigit(button.dataset.digit);
+  }
+
+  if (button.dataset.action === "clear") {
+    clearDigits();
+  }
+});
+
+// Physical keyboard support
+document.addEventListener("keydown", event => {
+  if (overlay.classList.contains("active")) {
+    if (/^[0-9]$/.test(event.key)) {
+      addDigit(event.key);
+    } else if (event.key === "Backspace") {
+      currentCode = currentCode.slice(0, -1);
+      renderDots();
+    } else if (event.key === "Escape") {
+      closePasskey();
+    }
+  }
+
+  if (event.key === "Escape" && $("lightbox").classList.contains("active")) {
+    closeLightbox();
+  }
+});
+
+/* ==========================================================
+   PHOTO GALLERY
+========================================================== */
+function createGallery(targetId) {
+  const target = $(targetId);
+  target.innerHTML = "";
+
+  CONFIG.photos.forEach((photo, index) => {
+    const figure = document.createElement("figure");
+    figure.className = "polaroid";
+    figure.tabIndex = 0;
+    figure.setAttribute("role", "button");
+    figure.setAttribute("aria-label", `Open memory ${index + 1}`);
+
+    const rotation = (Math.random() * 12 - 6).toFixed(1);
+    const delay = reducedMotion ? 0 : index * 80;
+
+    figure.style.setProperty("--rotation", rotation + "deg");
+    figure.style.setProperty("--delay", delay + "ms");
+
+    if (index % 3 === 1) figure.classList.add("landscape");
+
+    const img = document.createElement("img");
+    img.src = photo;
+    img.alt = `Special memory ${index + 1}`;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    img.onerror = () => {
+      // Friendly placeholder if a local photo has not been added yet
+      img.src = `https://picsum.photos/seed/love${index + 1}/600/750`;
+    };
+
+    const caption = document.createElement("figcaption");
+
+const captions = [
+  "I fall for this smile all over again, every single time 💗",
+  "If I could freeze one moment, it'd be you, right here ♡",
+  "Beautiful in every way, and all of it is mine to love 💋",
+  "You make everything better 💗",
+  "My little happiness 🥰",
+  "Forever in my heart ❤️",
+];
+
+caption.textContent = captions[index] || "";
+
+figure.append(img, caption);
+    
+
+    figure.append(img, caption);
+
+    figure.addEventListener("click", () => openLightbox(img.src));
+    figure.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(img.src);
+      }
+    });
+
+    target.appendChild(figure);
+  });
+
+  // Staggered entry animation
+  if ("IntersectionObserver" in window) {
+    const galleryObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("entered");
+          galleryObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .08 });
+
+    target.querySelectorAll(".polaroid").forEach(card => {
+      galleryObserver.observe(card);
+    });
+  } else {
+    target.querySelectorAll(".polaroid").forEach(card => {
+      card.classList.add("entered");
+    });
+  }
+}
+
+function showGallery() {
+  $("gallery-page").classList.remove("hidden");
+  $("letter-section").classList.remove("hidden");
+
+  createGallery("main-gallery");
+  createGallery("final-gallery");
+
+  observeReveals();
+
+  $("gallery-page").scrollIntoView({
+    behavior: reducedMotion ? "auto" : "smooth"
+  });
+}
+
+/* Back to love page */
+$("back-button").addEventListener("click", () => {
+  $("love-page").scrollIntoView({
+    behavior: reducedMotion ? "auto" : "smooth"
+  });
+});
+
+/* ==========================================================
+   PHOTO LIGHTBOX
+========================================================== */
+function openLightbox(src) {
+  $("lightbox-image").src = src;
+  $("lightbox").classList.add("active");
+  $("lightbox-close").focus();
+}
+
+function closeLightbox() {
+  $("lightbox").classList.remove("active");
+  $("lightbox-image").src = "";
+}
+
+$("lightbox-close").addEventListener("click", closeLightbox);
+
+$("lightbox").addEventListener("click", event => {
+  if (event.target === $("lightbox")) closeLightbox();
+});
+
+/* ==========================================================
+   TYPEWRITER LETTER
+========================================================== */
+function startLetter() {
+  if (letterStarted || letterFinished) return;
+
+  letterStarted = true;
+
+  const output = $("letter-text");
+  const fullText = CONFIG.letter;
+  let index = 0;
+
+  function typeNext() {
+    if (index >= fullText.length) {
+      finishLetter();
+      return;
+    }
+
+    const speed = reducedMotion ? 0 : 35;
+
+    const visibleText = fullText.slice(0, index + 1);
+    const ghostText = fullText.slice(index + 1, index + 5);
+
+    output.replaceChildren();
+
+    output.appendChild(document.createTextNode(visibleText));
+
+    if (ghostText) {
+      const ghost = document.createElement("span");
+      ghost.className = "ghost-text";
+      ghost.textContent = ghostText;
+      output.appendChild(ghost);
+    }
+
+    index++;
+
+    if (reducedMotion) {
+      output.textContent = fullText;
+      finishLetter();
+      return;
+    }
+
+    typewriterTimer = setTimeout(typeNext, speed);
+  }
+
+  typeNext();
+}
+
+function finishLetter() {
+  if (letterFinished) return;
+
+  letterFinished = true;
+  clearTimeout(typewriterTimer);
+
+  $("letter-text").textContent = CONFIG.letter;
+  $("letter-ending").classList.add("visible");
+}
+
+/* ==========================================================
+   INITIAL PAGE SETUP
+========================================================== */
+window.addEventListener("load", () => {
+  // Prepare all nine gallery cards only after the gift is opened.
+  // The browser will lazy-load the actual photographs.
+});
+</script>
+</body>
+</html>
